@@ -24,7 +24,9 @@ for i in range(len(x_vals)-1):
     plt.plot([x_vals[i], x_vals[i]], [x_vals[i], x_vals[i+1]], "r--")  
     plt.plot([x_vals[i], x_vals[i+1]], [x_vals[i+1], x_vals[i+1]], "r--")  
 
-plt.scatter(x_vals, x_vals, c="red", zorder=5)
+plt.scatter([x_vals[0]], [x_vals[0]], c="blue", marker="o", s=80, label=r"$x_0$")
+
+plt.scatter(x_vals[1:], x_vals[1:], c="red", zorder=5, label="Iterations")
 
 plt.axhline(0, color='black', linewidth=0.8)
 plt.axvline(0, color='black', linewidth=0.8)
@@ -34,4 +36,4 @@ plt.grid(True, linestyle="--", alpha=0.6)
 plt.xlabel("x")
 plt.ylabel("y")
 plt.title("Fixed-Point Iteration")
-plt.savefig("iter_plot.png", dpi=300, bbox_inches="tight")
+plt.show()
